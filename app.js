@@ -5,11 +5,32 @@ let filter = "all";
 const titleInput = document.getElementById("title");
 const addBtn = document.getElementById("add");
 const listEl = document.getElementById("list");
+const filterAllBtn = document.getElementById("All");
+const filterToDoBtn = document.getElementById("ToDo");
+const filterInProgressBtn = document.getElementById("InProgress");
+const filterDoneBtn = document.getElementById("Done");
+const statusSelect = document.getElementById("status");
 addBtn.onclick = () => {
     const title = titleInput.value.trim(); // .value is known & typed
     if (!title)
         return;
-    tasks = addTask(tasks, title); // returns a fresh Task[]
+    tasks = addTask(tasks, title, statusSelect.value); // returns a fresh Task[]// returns a fresh Task[]
+    render();
+};
+filterAllBtn.onclick = () => {
+    filter = "all";
+    render();
+};
+filterToDoBtn.onclick = () => {
+    filter = "todo";
+    render();
+};
+filterInProgressBtn.onclick = () => {
+    filter = "in-progress";
+    render();
+};
+filterDoneBtn.onclick = () => {
+    filter = "done";
     render();
 };
 function render() {

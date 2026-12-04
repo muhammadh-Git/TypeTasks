@@ -88,3 +88,19 @@ li{
 .delbtn:hover{
     background-color: #f3bcb3;
 }
+
+
+
+#All, #ToDo, #InProgress, #Done{
+    border: 2px solid rgb(199, 198, 198);
+    padding: 6px;
+    margin: 10px 12px 0px 0px;
+    border-radius:8px;
+    font-size: 15px;
+}
+
+#All:hover, #ToDo:hover, #InProgress:hover, #Done:hover{
+    background-color: rgb(175, 175, 240);
+    color:rgb(14, 14, 223);
+    font-weight: bold;
+}

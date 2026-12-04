@@ -9,13 +9,38 @@ let filter: "all" | TaskStatus = "all";
 const titleInput = document.getElementById("title") as HTMLInputElement;
 const addBtn = document.getElementById("add") as HTMLButtonElement;
 const listEl = document.getElementById("list") as HTMLUListElement;
+const filterAllBtn = document.getElementById("All") as HTMLButtonElement;
+const filterToDoBtn = document.getElementById("ToDo") as HTMLButtonElement;
+const filterInProgressBtn = document.getElementById("InProgress") as HTMLButtonElement;
+const filterDoneBtn = document.getElementById("Done") as HTMLButtonElement;
+const statusSelect = document.getElementById("status") as HTMLSelectElement;
 
 addBtn.onclick = () => {
   const title = titleInput.value.trim();   // .value is known & typed
   if (!title) return;
-  tasks = addTask(tasks, title);           // returns a fresh Task[]
+  tasks = addTask(tasks, title, statusSelect.value as TaskStatus);   // returns a fresh Task[]// returns a fresh Task[]
   render();
 };
+
+filterAllBtn.onclick = () => {
+  filter = "all";
+  render();
+}
+
+filterToDoBtn.onclick = () => {
+  filter = "todo";
+  render();
+}
+
+filterInProgressBtn.onclick = () => {
+  filter = "in-progress";
+  render();
+}
+
+filterDoneBtn.onclick = () => {
+  filter = "done";
+  render();
+}
 
 function render(): void {
   // 1. pick which tasks to show (filterByStatus is typed to TaskStatus)
