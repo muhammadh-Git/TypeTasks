@@ -10,6 +10,12 @@ const filterToDoBtn = document.getElementById("ToDo");
 const filterInProgressBtn = document.getElementById("InProgress");
 const filterDoneBtn = document.getElementById("Done");
 const statusSelect = document.getElementById("status");
+const filterButtons = [filterAllBtn, filterToDoBtn, filterInProgressBtn, filterDoneBtn];
+function setActive(btn) {
+    filterButtons.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+}
+setActive(filterAllBtn); // "All" is selected when the page loads
 addBtn.onclick = () => {
     const title = titleInput.value.trim(); // .value is known & typed
     if (!title)
@@ -19,18 +25,22 @@ addBtn.onclick = () => {
 };
 filterAllBtn.onclick = () => {
     filter = "all";
+    setActive(filterAllBtn);
     render();
 };
 filterToDoBtn.onclick = () => {
     filter = "todo";
+    setActive(filterToDoBtn);
     render();
 };
 filterInProgressBtn.onclick = () => {
     filter = "in-progress";
+    setActive(filterInProgressBtn);
     render();
 };
 filterDoneBtn.onclick = () => {
     filter = "done";
+    setActive(filterDoneBtn);
     render();
 };
 function render() {

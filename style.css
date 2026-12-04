@@ -104,3 +104,7 @@ li{
     color:rgb(14, 14, 223);
     font-weight: bold;
 }
+
+#filter button.active {
+  background-color: #d8edea;
+}
