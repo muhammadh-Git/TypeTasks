@@ -14,8 +14,9 @@ export function Advance(task: Task): Task{
 let nextId = 1;
 
 // Add a new task — always starts as "todo".
-export function addTask(tasks: Task[], title: string): Task[] {
-  const newTask: Task = { id: nextId++, title, status: "todo" };
+// Add a new task — starts as "todo" unless you give a status.
+export function addTask(tasks: Task[], title: string, status: TaskStatus = "todo"): Task[] {
+  const newTask: Task = { id: nextId++, title, status };
   return [...tasks, newTask];
 }
 
